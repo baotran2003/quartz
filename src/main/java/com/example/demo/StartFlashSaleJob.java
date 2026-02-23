@@ -18,7 +18,7 @@ public class StartFlashSaleJob implements Job {
     @Override
     public void execute(JobExecutionContext context) throws JobExecutionException {
         JobDataMap jobDataMap = context.getJobDetail().getJobDataMap();
-        Long flashSaleId = jobDataMap.getLong("flashSaleId");
+        Long flashSaleId = jobDataMap.getLong("flashSaleId");   // lay value theo key co the = 5 chang han
         
         log.info("Starting flash sale with ID: {}", flashSaleId);
         

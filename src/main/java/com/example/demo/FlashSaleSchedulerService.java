@@ -40,14 +40,18 @@ public class FlashSaleSchedulerService {
     private void scheduleStartJob(FlashSale flashSale) throws SchedulerException {
         String jobName = "start-flashsale-" + flashSale.getId();
         String groupName = "flashsale-group";
+
+        JobDataMap jobDataMap = new JobDataMap();
+        jobDataMap.put("flashSaleId", String.valueOf(flashSale.getId()));
         
         JobDetail jobDetail = JobBuilder.newJob(StartFlashSaleJob.class)
                 .withIdentity(jobName, groupName)
-                .usingJobData("flashSaleId", flashSale.getId())
+                .usingJobData(jobDataMap)
                 .build();
         
         Date startDate = Date.from(flashSale.getStartTime().atZone(VIETNAM_TIMEZONE).toInstant());
-        
+
+        // trigger = khi nao job run
         Trigger trigger = TriggerBuilder.newTrigger()
                 .withIdentity("trigger-start-" + flashSale.getId(), groupName)
                 .startAt(startDate)
@@ -63,10 +67,13 @@ public class FlashSaleSchedulerService {
     private void scheduleEndJob(FlashSale flashSale) throws SchedulerException {
         String jobName = "end-flashsale-" + flashSale.getId();
         String groupName = "flashsale-group";
+
+        JobDataMap jobDataMap = new JobDataMap();
+        jobDataMap.put("flashSaleId", String.valueOf(flashSale.getId()));
         
         JobDetail jobDetail = JobBuilder.newJob(EndFlashSaleJob.class)
                 .withIdentity(jobName, groupName)
-                .usingJobData("flashSaleId", flashSale.getId())
+                .usingJobData(jobDataMap)
                 .build();
         
         Date endDate = Date.from(flashSale.getEndTime().atZone(VIETNAM_TIMEZONE).toInstant());

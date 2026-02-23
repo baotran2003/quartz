@@ -23,3 +23,7 @@ spring:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
   jackson:
     time-zone: Asia/Ho_Chi_Minh
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: always
